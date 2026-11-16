@@ -64,3 +64,21 @@ print(apple_watch_rhr["date"].nunique())
 # CHECK IF ANY DAYS HAVE MORE THAN ONE RESTING HEART RATE VALUE
 print("\nREADINGS PER DAY:")
 print(apple_watch_rhr.groupby("date").size().value_counts().sort_index())
+
+# CREATE ONE RESTING HEART RATE VALUE PER DAY
+daily_rhr = apple_watch_rhr.groupby("date")["value"].mean().reset_index()
+
+# RENAME THE VALUE COLUMN
+daily_rhr = daily_rhr.rename(columns={"value": "resting_hr"})
+
+# SHOW FIRST 10 DAILY VALUES
+print("\nDAILY RESTING HEART RATE:")
+print(daily_rhr.head(10))
+
+# SHOW NUMBER OF DAILY RHR VALUES
+print("\nNUMBER OF DAILY RHR VALUES:")
+print(len(daily_rhr))
+
+# SHOW DAILY RHR STATISTICS
+print("\nDAILY RHR STATISTICS:")
+print(daily_rhr["resting_hr"].describe())
