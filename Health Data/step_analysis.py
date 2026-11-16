@@ -101,3 +101,23 @@ print(overlap_steps["difference"].describe())
 # CALCULATE CORRELATION BETWEEN THE TWO DEVICES
 print("\nCORRELATION BETWEEN APPLE WATCH AND IPHONE STEPS:")
 print(overlap_steps[["apple_watch_steps", "iphone_steps"]].corr())
+
+###################################
+#CHECK HOW OFTEN THESE DEVICES RECORD STEPS EACH DAY
+# CHECK WHICH DEVICE RECORDED MORE STEPS EACH DAY
+apple_higher = (overlap_steps["apple_watch_steps"]> overlap_steps["iphone_steps"]).sum()
+iphone_higher = (overlap_steps["iphone_steps"]> overlap_steps["apple_watch_steps"]).sum()
+same_steps = (overlap_steps["apple_watch_steps"]== overlap_steps["iphone_steps"]).sum()
+
+print("\nDAYS APPLE WATCH RECORDED MORE STEPS:")
+print(apple_higher)
+print("\nDAYS IPHONE RECORDED MORE STEPS:")
+print(iphone_higher)
+print("\nDAYS BOTH RECORDED THE SAME STEPS:")
+print(same_steps)
+
+# CALCULATE ABSOLUTE DIFFERENCE BETWEEN DEVICES
+overlap_steps["absolute_difference"] = (overlap_steps["apple_watch_steps"]- overlap_steps["iphone_steps"]).abs()
+# SHOW THE 10 DAYS WITH THE BIGGEST DIFFERENCE
+print("\n10 DAYS WITH BIGGEST STEP DIFFERENCES:")
+print(overlap_steps.sort_values("absolute_difference", ascending=False).head(10))
