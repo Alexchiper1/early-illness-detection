@@ -92,3 +92,8 @@ print("\nNUMBER OF MISSING HRV DAYS:")
 print(len(missing_hrv_dates))
 print("\nMISSING HRV DATES:")
 print(missing_hrv_dates)
+
+"""
+Enough coverage, we have 330 posisble days and 310 days with HRV with only 20 missing, Missing dates overlap ub Late may 
+and showing that watch may not hav ebeen worn or data wasn't being collected.
+"""
