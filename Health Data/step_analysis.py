@@ -77,3 +77,27 @@ print("\nNUMBER OF DAILY STEP VALUES BY SOURCE:")
 print(daily_steps_by_source.groupby("source")["date"].nunique())
 
 ###############################
+# CREATE SEPARATE DAILY STEP TABLES FOR EACH DEVICE
+apple_steps = daily_steps_by_source[daily_steps_by_source["source"] == "Cian’s Apple Watch"][["date", "value"]].copy()
+iphone_steps = daily_steps_by_source[daily_steps_by_source["source"] == "Cian’s iPhone"][["date", "value"]].copy()
+
+# RENAME THE STEP COLUMNS
+apple_steps = apple_steps.rename(columns={"value": "apple_watch_steps"})
+iphone_steps = iphone_steps.rename(columns={"value": "iphone_steps"})
+# MERGE ONLY DAYS WHERE BOTH DEVICES HAVE STEP DATA
+overlap_steps = pd.merge(apple_steps,iphone_steps,on="date",how="inner")
+
+# SHOW NUMBER OF OVERLAPPING DAYS
+print("\nNUMBER OF OVERLAPPING STEP DAYS:")
+print(len(overlap_steps))
+# SHOW FIRST 10 OVERLAPPING DAYS
+print("\nOVERLAPPING STEP DATA:")
+print(overlap_steps.head(10))
+# CALCULATE DIFFERENCE BETWEEN DEVICES
+overlap_steps["difference"] = (overlap_steps["apple_watch_steps"]- overlap_steps["iphone_steps"])
+# SHOW DIFFERENCE STATISTICS
+print("\nSTEP DIFFERENCE STATISTICS:")
+print(overlap_steps["difference"].describe())
+# CALCULATE CORRELATION BETWEEN THE TWO DEVICES
+print("\nCORRELATION BETWEEN APPLE WATCH AND IPHONE STEPS:")
+print(overlap_steps[["apple_watch_steps", "iphone_steps"]].corr())
