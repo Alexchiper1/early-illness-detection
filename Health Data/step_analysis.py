@@ -56,3 +56,24 @@ print(source_dates)
 source_days = data.groupby("source")["date"].nunique()
 print("\nNUMBER OF STEP DAYS BY SOURCE:")
 print(source_days)
+
+##########################################
+#APPLE WATCH AND IPHONE STEP DATA
+# KEEP ONLY APPLE WATCH AND IPHONE STEP DATA
+step_data = data[data["source"].isin(["Cian’s Apple Watch", "Cian’s iPhone"])].copy()
+# CREATE DAILY STEP TOTALS FOR EACH SOURCE
+daily_steps_by_source = step_data.groupby(["date", "source"])["value"].sum().reset_index()
+
+# SHOW FIRST 20 DAILY STEP TOTALS
+print("\nDAILY STEPS BY SOURCE:")
+print(daily_steps_by_source.head(20))
+
+# SHOW DAILY STEP STATISTICS FOR EACH SOURCE
+print("\nDAILY STEP STATISTICS BY SOURCE:")
+print(daily_steps_by_source.groupby("source")["value"].describe())
+
+# SHOW HOW MANY DAYS EACH SOURCE HAS STEP DATA
+print("\nNUMBER OF DAILY STEP VALUES BY SOURCE:")
+print(daily_steps_by_source.groupby("source")["date"].nunique())
+
+###############################
