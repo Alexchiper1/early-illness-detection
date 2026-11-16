@@ -18,3 +18,11 @@ print(data.dtypes)
 
 print("\nSTATISTICS:")
 print(data.describe())
+
+print("\nMISSING VALUES:")
+print(data.isnull().sum())
+
+print("\nDUPLICATE ROWS:")
+print(data.duplicated().sum())
+
+print(data.columns.tolist())
