@@ -25,7 +25,6 @@ print(data.shape)
 print("\nDATA TYPES:")
 print(data.dtypes)
 
-
 # SHOW BASIC STATISTICS FOR THE NUMERICAL DATA
 print("\nSTATISTICS:")
 print(data.describe())
@@ -47,11 +46,7 @@ print((data["value"] == 0).sum())
 
 
 # CONVERT START DATE FROM TEXT INTO A DATETIME VALUE
-data["start_date"] = pd.to_datetime(
-    data["start_date"],
-    utc=True
-)
-
+data["start_date"] = pd.to_datetime(data["start_date"],utc=True)
 
 # CHECK THE FIRST AND LAST DATE IN THE DATASET
 print("\nDATE RANGE:")
@@ -136,9 +131,9 @@ daily_source_hr["date"] = pd.to_datetime(daily_source_hr["date"])
 # CREATE A SEPARATE LINE FOR EACH DEVICE
 #plt.figure(figsize=(12, 6))
 
-#for source in daily_source_hr["source"].unique():
-    #source_data = daily_source_hr[daily_source_hr["source"] == source]
-    #plt.plot(source_data["date"],source_data["value"],label=source)
+for source in daily_source_hr["source"].unique():
+    source_data = daily_source_hr[daily_source_hr["source"] == source]
+    plt.plot(source_data["date"],source_data["value"],label=source)
 
 #plt.title("Daily Mean Heart Rate by Data Source")
 #plt.xlabel("Date")
@@ -146,3 +141,59 @@ daily_source_hr["date"] = pd.to_datetime(daily_source_hr["date"])
 #plt.legend()
 #plt.tight_layout()
 #plt.show()
+
+#APPLE WATCH IS MOST RELIABLE WHEN IT COMES TO HEART RATE
+# NORMALISE SOURCE NAMES, SOME SOURCE NAMES CONTAIN NON-BREAKING SPACES
+clean_data["source"] = (clean_data["source"].str.replace("\u00a0", " ", regex=False).str.strip())
+
+# KEEP ONLY APPLE WATCH HEART RATE DATA
+apple_watch_data = clean_data[clean_data["source"] == "Cian’s Apple Watch"].copy()
+
+# SHOW APPLE WATCH DATASET SIZE
+print("\nAPPLE WATCH DATASET SIZE:")
+print(apple_watch_data.shape)
+
+# SHOW APPLE WATCH DATE RANGE
+print("\nAPPLE WATCH DATE RANGE:")
+print("First reading:", apple_watch_data["start_date"].min())
+print("Last reading:", apple_watch_data["start_date"].max())
+
+# CREATE DAILY HEART RATE SUMMARY FOR APPLE WATCH ONLY
+apple_watch_daily = apple_watch_data.groupby("date")["value"].agg(mean_hr="mean",min_hr="min",max_hr="max",std_hr="std",readings="count").reset_index()
+
+# SHOW FIRST 5 DAILY APPLE WATCH RESULTS
+print("\nAPPLE WATCH DAILY HEART RATE:")
+print(apple_watch_daily.head())
+
+# SHOW HOW MANY DAYS OF APPLE WATCH DATA EXIST
+print("\nNUMBER OF APPLE WATCH DAYS:")
+print(len(apple_watch_daily))
+
+# CHECK FOR MISSING DAYS IN THE APPLE WATCH DATA
+
+# CONVERT DATE COLUMN TO DATETIME
+apple_watch_daily["date"] = pd.to_datetime(
+    apple_watch_daily["date"]
+)
+
+# CREATE EVERY POSSIBLE DATE BETWEEN FIRST AND LAST READING
+all_dates = pd.date_range(
+    start=apple_watch_daily["date"].min(),
+    end=apple_watch_daily["date"].max(),
+    freq="D"
+)
+
+# FIND DATES THAT DO NOT APPEAR IN THE APPLE WATCH DATA
+missing_dates = all_dates.difference(apple_watch_daily["date"])
+
+print("\nEXPECTED NUMBER OF DAYS:")
+print(len(all_dates))
+
+print("\nACTUAL NUMBER OF DAYS WITH DATA:")
+print(len(apple_watch_daily))
+
+print("\nNUMBER OF MISSING DAYS:")
+print(len(missing_dates))
+
+print("\nMISSING DATES:")
+print(missing_dates)
