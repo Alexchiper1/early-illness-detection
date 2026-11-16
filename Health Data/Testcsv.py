@@ -177,11 +177,7 @@ apple_watch_daily["date"] = pd.to_datetime(
 )
 
 # CREATE EVERY POSSIBLE DATE BETWEEN FIRST AND LAST READING
-all_dates = pd.date_range(
-    start=apple_watch_daily["date"].min(),
-    end=apple_watch_daily["date"].max(),
-    freq="D"
-)
+all_dates = pd.date_range(start=apple_watch_daily["date"].min(),end=apple_watch_daily["date"].max(),freq="D")
 
 # FIND DATES THAT DO NOT APPEAR IN THE APPLE WATCH DATA
 missing_dates = all_dates.difference(apple_watch_daily["date"])
@@ -197,3 +193,16 @@ print(len(missing_dates))
 
 print("\nMISSING DATES:")
 print(missing_dates)
+
+# CHECK HOW MANY HEART RATE READINGS ARE RECORDED EACH DAY
+print("\nREADINGS PER DAY STATISTICS:")
+print(apple_watch_daily["readings"].describe())
+
+print("\nDAYS WITH FEWER THAN 100 READINGS:")
+print((apple_watch_daily["readings"] < 100).sum())
+
+print("\nDAYS WITH FEWER THAN 50 READINGS:")
+print((apple_watch_daily["readings"] < 50).sum())
+
+print("\nLOWEST 10 DAYS BY NUMBER OF READINGS:")
+print(apple_watch_daily.sort_values("readings").head(10)[["date", "readings"]])
