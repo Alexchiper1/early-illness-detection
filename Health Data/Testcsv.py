@@ -99,13 +99,50 @@ print(len(daily_hr))
 daily_hr["date"] = pd.to_datetime(daily_hr["date"])
 
 # CREATE A GRAPH OF DAILY AVERAGE HEART RATE OVER TIME
-plt.figure(figsize=(12, 6))
+#plt.figure(figsize=(12, 6))
+#plt.plot(daily_hr["date"],daily_hr["mean_hr"])
+#plt.title("Daily Mean Heart Rate Over Time")
+#plt.xlabel("Date")
+#plt.ylabel("Heart Rate (bpm)")
+#plt.tight_layout()
+#plt.show()
 
-plt.plot(daily_hr["date"],daily_hr["mean_hr"])
+# COMPARE HEART RATE DATA FROM EACH DEVICE / SOURCE
+source_summary = clean_data.groupby("source")["value"].agg(mean_hr="mean",min_hr="min",max_hr="max",std_hr="std",readings="count").reset_index()
 
-plt.title("Daily Mean Heart Rate Over Time")
-plt.xlabel("Date")
-plt.ylabel("Heart Rate (bpm)")
+print("\nHEART RATE SUMMARY BY SOURCE:")
+print(source_summary)
 
-plt.tight_layout()
-plt.show()
+# CHECK THE FIRST AND LAST READING FOR EACH DEVICE
+source_dates = clean_data.groupby("source")["start_date"].agg(first_reading="min",last_reading="max").reset_index()
+
+print("\nDATE RANGE BY SOURCE:")
+print(source_dates)
+
+# CHECK HOW MANY DIFFERENT DAYS EACH DEVICE HAS DATA FOR
+
+source_days = clean_data.groupby("source")["date"].nunique()
+
+print("\nNUMBER OF DAYS BY SOURCE:")
+print(source_days)
+
+# CREATE DAILY MEAN HEART RATE FOR EACH SOURCE
+
+daily_source_hr = clean_data.groupby(["date", "source"])["value"].mean().reset_index()
+
+daily_source_hr["date"] = pd.to_datetime(daily_source_hr["date"])
+
+
+# CREATE A SEPARATE LINE FOR EACH DEVICE
+#plt.figure(figsize=(12, 6))
+
+#for source in daily_source_hr["source"].unique():
+    #source_data = daily_source_hr[daily_source_hr["source"] == source]
+    #plt.plot(source_data["date"],source_data["value"],label=source)
+
+#plt.title("Daily Mean Heart Rate by Data Source")
+#plt.xlabel("Date")
+#plt.ylabel("Heart Rate (bpm)")
+#plt.legend()
+#plt.tight_layout()
+#plt.show()
