@@ -112,3 +112,20 @@ print(nightly_sleep[nightly_sleep["total_sleep_hours"] < 3][["sleep_date", "tota
 
 print("\nNUMBER OF NIGHTS WITH LESS THAN 3 HOURS:")
 print((nightly_sleep["total_sleep_hours"] < 3).sum())
+
+#######################################################
+#MISSING DATA
+# CONVERT SLEEP DATE TO DATETIME
+nightly_sleep["sleep_date"] = pd.to_datetime(nightly_sleep["sleep_date"])
+# CREATE ALL EXPECTED SLEEP DATES
+all_sleep_dates = pd.date_range(start=nightly_sleep["sleep_date"].min(),end=nightly_sleep["sleep_date"].max(),freq="D")
+
+# FIND MISSING SLEEP DATES
+missing_sleep_dates = all_sleep_dates.difference(nightly_sleep["sleep_date"])
+
+print("\nEXPECTED NUMBER OF SLEEP DAYS:")
+print(len(all_sleep_dates))
+print("\nACTUAL NUMBER OF SLEEP DAYS:")
+print(len(nightly_sleep))
+print("\nNUMBER OF MISSING SLEEP DAYS:")
+print(len(missing_sleep_dates))
