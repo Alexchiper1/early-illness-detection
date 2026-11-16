@@ -35,7 +35,7 @@ print(data.duplicated().sum())
 print("\nDATA SOURCES:")
 print(data["source"].value_counts())
 
-
+#########################################################
 #DATE RANGE + HOW MANY HRV READINGS HAPPEN PER DAY
 # CONVERT START DATE INTO DATETIME FORMAT
 data["start_date"] = pd.to_datetime(data["start_date"],utc=True)
@@ -56,3 +56,23 @@ print(hrv_readings_per_day.describe())
 
 print("\nLOWEST 10 DAYS BY NUMBER OF HRV READINGS:")
 print(hrv_readings_per_day.sort_values().head(10))
+
+##########################################################
+#HRV VALUES PER DAY
+# CREATE ONE DAILY HRV VALUE
+daily_hrv = data.groupby("date")["value"].mean().reset_index()
+
+# RENAME THE VALUE COLUMN
+daily_hrv = daily_hrv.rename(columns={"value": "hrv"})
+# SHOW FIRST 10 DAILY HRV VALUES
+print("\nDAILY HRV:")
+print(daily_hrv.head(10))
+# SHOW NUMBER OF DAILY HRV VALUES
+print("\nNUMBER OF DAILY HRV VALUES:")
+print(len(daily_hrv))
+# SHOW DAILY HRV STATISTICS
+print("\nDAILY HRV STATISTICS:")
+print(daily_hrv["hrv"].describe())
+
+
+################################################################
