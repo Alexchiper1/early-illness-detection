@@ -61,3 +61,41 @@ print(rr_readings_per_day.sort_values().head(10))
 
 #########################################################
 
+#ONE DAILY RR VALUE
+# CREATE ONE DAILY RESPIRATORY RATE VALUE USING THE MEAN
+daily_rr = data.groupby("date")["value"].mean().reset_index()
+
+# RENAME THE VALUE COLUMN
+daily_rr = daily_rr.rename(columns={"value": "respiratory_rate"})
+# SHOW FIRST 10 DAILY VALUES
+print("\nDAILY RESPIRATORY RATE:")
+print(daily_rr.head(10))
+# SHOW NUMBER OF DAILY VALUES
+print("\nNUMBER OF DAILY RESPIRATORY RATE VALUES:")
+print(len(daily_rr))
+# SHOW DAILY RESPIRATORY RATE STATISTICS
+print("\nDAILY RESPIRATORY RATE STATISTICS:")
+print(daily_rr["respiratory_rate"].describe())
+
+#########################################################
+#MISSING RR days
+# CONVERT DATE COLUMN TO DATETIME
+daily_rr["date"] = pd.to_datetime(daily_rr["date"])
+# CREATE ALL EXPECTED DATES BETWEEN FIRST AND LAST READING
+all_rr_dates = pd.date_range(start=daily_rr["date"].min(),end=daily_rr["date"].max(),freq="D")
+# FIND MISSING RESPIRATORY RATE DATES
+missing_rr_dates = all_rr_dates.difference( daily_rr["date"])
+
+print("\nEXPECTED NUMBER OF RESPIRATORY RATE DAYS:")
+print(len(all_rr_dates))
+print("\nACTUAL NUMBER OF RESPIRATORY RATE DAYS:")
+print(len(daily_rr))
+print("\nNUMBER OF MISSING RESPIRATORY RATE DAYS:")
+print(len(missing_rr_dates))
+print("\nMISSING RESPIRATORY RATE DATES:")
+print(missing_rr_dates)
+
+"""
+We see missing data around late may and it was confirmed that the individual
+was not wearing the data during that time as he was abroad 
+"""
