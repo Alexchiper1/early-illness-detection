@@ -76,3 +76,19 @@ print(daily_hrv["hrv"].describe())
 
 
 ################################################################
+# CONVERT DATE COLUMN TO DATETIME
+daily_hrv["date"] = pd.to_datetime(daily_hrv["date"])
+
+# CREATE ALL EXPECTED DATES BETWEEN FIRST AND LAST HRV READING
+all_hrv_dates = pd.date_range(start=daily_hrv["date"].min(),end=daily_hrv["date"].max(),freq="D")
+# FIND MISSING HRV DATES
+missing_hrv_dates = all_hrv_dates.difference(daily_hrv["date"])
+
+print("\nEXPECTED NUMBER OF HRV DAYS:")
+print(len(all_hrv_dates))
+print("\nACTUAL NUMBER OF HRV DAYS:")
+print(len(daily_hrv))
+print("\nNUMBER OF MISSING HRV DAYS:")
+print(len(missing_hrv_dates))
+print("\nMISSING HRV DATES:")
+print(missing_hrv_dates)
