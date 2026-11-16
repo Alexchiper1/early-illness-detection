@@ -82,3 +82,23 @@ print(len(daily_rhr))
 # SHOW DAILY RHR STATISTICS
 print("\nDAILY RHR STATISTICS:")
 print(daily_rhr["resting_hr"].describe())
+
+
+# CONVERT DATE COLUMN TO DATETIME
+daily_rhr["date"] = pd.to_datetime(daily_rhr["date"])
+# CREATE ALL EXPECTED DATES BETWEEN FIRST AND LAST RHR READING
+all_rhr_dates = pd.date_range(start=daily_rhr["date"].min(),end=daily_rhr["date"].max(),freq="D")
+# FIND MISSING RHR DATES
+missing_rhr_dates = all_rhr_dates.difference(daily_rhr["date"])
+
+print("\nEXPECTED NUMBER OF RHR DAYS:")
+print(len(all_rhr_dates))
+
+print("\nACTUAL NUMBER OF RHR DAYS:")
+print(len(daily_rhr))
+
+print("\nNUMBER OF MISSING RHR DAYS:")
+print(len(missing_rhr_dates))
+
+print("\nMISSING RHR DATES:")
+print(missing_rhr_dates)
