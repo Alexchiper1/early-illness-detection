@@ -131,9 +131,9 @@ daily_source_hr["date"] = pd.to_datetime(daily_source_hr["date"])
 # CREATE A SEPARATE LINE FOR EACH DEVICE
 #plt.figure(figsize=(12, 6))
 
-for source in daily_source_hr["source"].unique():
-    source_data = daily_source_hr[daily_source_hr["source"] == source]
-    plt.plot(source_data["date"],source_data["value"],label=source)
+#for source in daily_source_hr["source"].unique():
+    #source_data = daily_source_hr[daily_source_hr["source"] == source]
+    #plt.plot(source_data["date"],source_data["value"],label=source)
 
 #plt.title("Daily Mean Heart Rate by Data Source")
 #plt.xlabel("Date")
@@ -206,3 +206,7 @@ print((apple_watch_daily["readings"] < 50).sum())
 
 print("\nLOWEST 10 DAYS BY NUMBER OF READINGS:")
 print(apple_watch_daily.sort_values("readings").head(10)[["date", "readings"]])
+
+# SHOW STATISTICS FOR THE NUMBER OF HEART RATE READINGS PER DAY
+print("\nREADINGS PER DAY STATISTICS:")
+print(apple_watch_daily["readings"].describe())
