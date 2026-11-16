@@ -34,3 +34,33 @@ print(data.duplicated().sum())
 # SHOW THE AVAILABLE DATA SOURCES
 print("\nDATA SOURCES:")
 print(data["source"].value_counts())
+
+# CONVERT START DATE INTO DATETIME FORMAT
+data["start_date"] = pd.to_datetime(data["start_date"],utc=True)
+
+# NORMALISE SOURCE NAMES
+# SOME SOURCE NAMES MAY CONTAIN NON-BREAKING SPACES
+data["source"] = (data["source"].str.replace("\u00a0", " ", regex=False).str.strip())
+
+# KEEP ONLY APPLE WATCH RESTING HEART RATE DATA
+apple_watch_rhr = data[data["source"] == "Cian’s Apple Watch"].copy()
+
+# SHOW APPLE WATCH RESTING HEART RATE DATASET SIZE
+print("\nAPPLE WATCH RHR DATASET SIZE:")
+print(apple_watch_rhr.shape)
+
+# SHOW FIRST AND LAST APPLE WATCH RESTING HEART RATE READING
+print("\nAPPLE WATCH RHR DATE RANGE:")
+print("First reading:", apple_watch_rhr["start_date"].min())
+print("Last reading:", apple_watch_rhr["start_date"].max())
+
+# CREATE A DATE-ONLY COLUMN
+apple_watch_rhr["date"] = apple_watch_rhr["start_date"].dt.date
+
+# CHECK HOW MANY DIFFERENT DAYS HAVE RESTING HEART RATE DATA
+print("\nNUMBER OF RHR DAYS:")
+print(apple_watch_rhr["date"].nunique())
+
+# CHECK IF ANY DAYS HAVE MORE THAN ONE RESTING HEART RATE VALUE
+print("\nREADINGS PER DAY:")
+print(apple_watch_rhr.groupby("date").size().value_counts().sort_index())
