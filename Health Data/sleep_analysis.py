@@ -75,3 +75,40 @@ sleep_stage_summary["total_hours"] = (sleep_stage_summary["total_minutes"] / 60)
 
 print("\nSLEEP STAGE SUMMARY:")
 print(sleep_stage_summary)
+
+##################################################################
+#CALCULATE THE SLEEP GOT PER NIGHT
+# CREATE A SLEEP DATE USING THE DATE THE SLEEP RECORD ENDS
+apple_watch_sleep["sleep_date"] = apple_watch_sleep["end_date"].dt.date
+
+# CREATE SHORTER NAMES FOR THE SLEEP STAGES
+sleep_stage_map = {
+    "HKCategoryValueSleepAnalysisAsleepCore": "core",
+    "HKCategoryValueSleepAnalysisAsleepDeep": "deep",
+    "HKCategoryValueSleepAnalysisAsleepREM": "rem",
+    "HKCategoryValueSleepAnalysisAwake": "awake",
+    "HKCategoryValueSleepAnalysisAsleepUnspecified": "unspecified"
+}
+
+apple_watch_sleep["sleep_stage"] = apple_watch_sleep["value"].map(sleep_stage_map)
+# CALCULATE TOTAL MINUTES FOR EACH SLEEP STAGE PER NIGHT
+nightly_sleep = apple_watch_sleep.groupby(["sleep_date", "sleep_stage"])["duration_minutes"].sum().unstack(fill_value=0).reset_index()
+# CALCULATE TOTAL ACTUAL SLEEP TIME
+nightly_sleep["total_sleep_minutes"] = (nightly_sleep.get("core", 0)+ nightly_sleep.get("deep", 0)+ nightly_sleep.get("rem", 0)+ nightly_sleep.get("unspecified", 0))
+# CONVERT TOTAL SLEEP INTO HOURS
+nightly_sleep["total_sleep_hours"] = (nightly_sleep["total_sleep_minutes"] / 60)
+# SHOW FIRST 10 NIGHTS
+print("\nNIGHTLY SLEEP DATA:")
+print(nightly_sleep.head(10))
+# SHOW TOTAL SLEEP STATISTICS
+print("\nTOTAL SLEEP HOURS STATISTICS:")
+print(nightly_sleep["total_sleep_hours"].describe())
+
+##################################################
+#Incomlpete nights
+# Check fio less then 3 hours of sleep
+print("\nNIGHTS WITH LESS THAN 3 HOURS OF SLEEP:")
+print(nightly_sleep[nightly_sleep["total_sleep_hours"] < 3][["sleep_date", "total_sleep_hours"]])
+
+print("\nNUMBER OF NIGHTS WITH LESS THAN 3 HOURS:")
+print((nightly_sleep["total_sleep_hours"] < 3).sum())
