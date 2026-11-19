@@ -1,4 +1,5 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 
 # LOAD THE HRV CSV FILE
 data = pd.read_csv("hrv.csv")
@@ -97,3 +98,15 @@ print(missing_hrv_dates)
 Enough coverage, we have 330 posisble days and 310 days with HRV with only 20 missing, Missing dates overlap ub Late may 
 and showing that watch may not hav ebeen worn or data wasn't being collected.
 """
+
+# CONVERT DATE COLUMN INTO DATETIME
+daily_hrv["date"] = pd.to_datetime(daily_hrv["date"])
+
+# CREATE GRAPH OF DAILY HRV OVER TIME
+plt.figure(figsize=(12, 6))
+plt.plot(daily_hrv["date"], daily_hrv["hrv"])
+plt.title("Daily HRV Over Time")
+plt.xlabel("Date")
+plt.ylabel("HRV (ms)")
+plt.tight_layout()
+plt.show()
