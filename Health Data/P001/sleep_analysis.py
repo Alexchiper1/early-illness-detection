@@ -1,5 +1,5 @@
 import pandas as pd
-
+import matplotlib.pyplot as plt
 # LOAD THE SLEEP CSV FILE
 data = pd.read_csv("sleep.csv")
 
@@ -129,3 +129,12 @@ print("\nACTUAL NUMBER OF SLEEP DAYS:")
 print(len(nightly_sleep))
 print("\nNUMBER OF MISSING SLEEP DAYS:")
 print(len(missing_sleep_dates))
+
+
+plt.figure(figsize=(12, 6))
+plt.plot(nightly_sleep["sleep_date"],nightly_sleep["total_sleep_hours"])
+plt.title("Nightly Sleep Duration Over Time")
+plt.xlabel("Date")
+plt.ylabel("Sleep Hours")
+plt.tight_layout()
+plt.show()

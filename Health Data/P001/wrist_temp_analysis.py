@@ -1,5 +1,5 @@
 import pandas as pd
-
+import matplotlib.pyplot as plt
 # LOAD THE WRIST TEMPERATURE CSV FILE
 data = pd.read_csv("wrist_temperature.csv")
 
@@ -88,3 +88,12 @@ print("\nNUMBER OF MISSING WRIST TEMPERATURE DAYS:")
 print(len(missing_temp_dates))
 print("\nMISSING WRIST TEMPERATURE DATES:")
 print(missing_temp_dates)
+
+daily_temp["date"] = pd.to_datetime(daily_temp["date"])
+plt.figure(figsize=(12, 6))
+plt.plot(daily_temp["date"], daily_temp["wrist_temperature"])
+plt.title("Daily Wrist Temperature Over Time")
+plt.xlabel("Date")
+plt.ylabel("Wrist Temperature (°C)")
+plt.tight_layout()
+plt.show()

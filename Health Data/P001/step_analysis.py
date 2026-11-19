@@ -1,5 +1,5 @@
 import pandas as pd
-
+import matplotlib.pyplot as plt
 # LOAD THE STEPS CSV FILE
 data = pd.read_csv("steps.csv")
 
@@ -121,3 +121,24 @@ overlap_steps["absolute_difference"] = (overlap_steps["apple_watch_steps"]- over
 # SHOW THE 10 DAYS WITH THE BIGGEST DIFFERENCE
 print("\n10 DAYS WITH BIGGEST STEP DIFFERENCES:")
 print(overlap_steps.sort_values("absolute_difference", ascending=False).head(10))
+
+
+# CONVERT DATE COLUMN INTO DATETIME
+overlap_steps["date"] = pd.to_datetime(overlap_steps["date"])
+
+plt.figure(figsize=(12, 6))
+plt.plot(overlap_steps["date"],overlap_steps["apple_watch_steps"])
+plt.title("Daily Apple Watch Steps Over Time")
+plt.xlabel("Date")
+plt.ylabel("Steps")
+plt.tight_layout()
+plt.show()
+
+# CREATE GRAPH OF IPHONE STEPS
+plt.figure(figsize=(12, 6))
+plt.plot(overlap_steps["date"],overlap_steps["iphone_steps"])
+plt.title("Daily iPhone Steps Over Time")
+plt.xlabel("Date")
+plt.ylabel("Steps")
+plt.tight_layout()
+plt.show()

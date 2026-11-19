@@ -1,5 +1,5 @@
 import pandas as pd
-
+import matplotlib.pyplot as plt
 # LOAD THE RESPIRATORY RATE CSV FILE
 data = pd.read_csv("respiratory_rate.csv")
 
@@ -99,3 +99,12 @@ print(missing_rr_dates)
 We see missing data around late may and it was confirmed that the individual
 was not wearing the data during that time as he was abroad 
 """
+
+daily_rr["date"] = pd.to_datetime(daily_rr["date"])
+plt.figure(figsize=(12, 6))
+plt.plot(daily_rr["date"], daily_rr["respiratory_rate"])
+plt.title("Daily Respiratory Rate Over Time")
+plt.xlabel("Date")
+plt.ylabel("Respiratory Rate (breaths/min)")
+plt.tight_layout()
+plt.show()
