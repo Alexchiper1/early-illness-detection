@@ -21,3 +21,14 @@ summary = pd.DataFrame({
 })
 
 print(summary)
+
+#######################
+#how often rhr, hrv and rr
+baseline_features = ["resting_hr", "hrv", "respiratory_rate"]
+
+complete = df[baseline_features].notna().all(axis=1)
+
+print("\nDAYS WITH ALL THREE BASELINE MEASUREMENTS")
+print("Complete days:", complete.sum())
+print("Incomplete days:", (~complete).sum())
+print("Coverage (%):", round(complete.mean() * 100, 1))
