@@ -32,3 +32,20 @@ print("\nDAYS WITH ALL THREE BASELINE MEASUREMENTS")
 print("Complete days:", complete.sum())
 print("Incomplete days:", (~complete).sum())
 print("Coverage (%):", round(complete.mean() * 100, 1))
+
+#first 28 days
+start = df["date"].min()
+end = start + pd.Timedelta(days=27)
+
+baseline = df.loc[df["date"].between(start, end)]
+
+print("\nPOSSIBLE BASELINE PERIOD")
+print("Start:", start.date())
+print("End:", end.date())
+print("Calendar days:", len(baseline))
+
+print("\nAvailable readings per measurement:")
+print(baseline[baseline_features].count().to_string())
+
+complete_baseline = baseline[baseline_features].notna().all(axis=1)
+print("\nDays with all three measurements:", complete_baseline.sum())
