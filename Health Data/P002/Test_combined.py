@@ -1,0 +1,23 @@
+import pandas as pd
+
+df = pd.read_csv("combined_health_data_overlap.csv")
+df["date"] = pd.to_datetime(df["date"])
+
+print("Number of rows:", len(df))
+print("Duplicate dates:", df["date"].duplicated().sum())
+print("Dates in order:", df["date"].is_monotonic_increasing)
+
+expected_dates = pd.date_range(df["date"].min(), df["date"].max())
+missing_dates = expected_dates.difference(df["date"])
+
+print("Missing calendar dates:", len(missing_dates))
+
+measurements = ["resting_hr", "hrv", "respiratory_rate", "sleep_hours","apple_watch_steps", "iphone_steps", "wrist_temperature"]
+
+summary = pd.DataFrame({
+    "Available days": df[measurements].notna().sum(),
+    "Missing days": df[measurements].isna().sum(),
+    "Coverage (%)": df[measurements].notna().mean().mul(100).round(1)
+})
+
+print(summary)
