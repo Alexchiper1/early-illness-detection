@@ -49,3 +49,9 @@ print(baseline[baseline_features].count().to_string())
 
 complete_baseline = baseline[baseline_features].notna().all(axis=1)
 print("\nDays with all three measurements:", complete_baseline.sum())
+
+# statistics for candidate reference period
+baseline_stats = (baseline[baseline_features].agg(["count", "mean", "std", "median", "min", "max"]).T)
+
+print("\nBASELINE STATISTICS")
+print(baseline_stats.round(2).to_string())
