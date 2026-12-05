@@ -55,3 +55,21 @@ baseline_stats = (baseline[baseline_features].agg(["count", "mean", "std", "medi
 
 print("\nBASELINE STATISTICS")
 print(baseline_stats.round(2).to_string())
+
+# Use only dates after the reference period
+later_data = df.loc[df["date"] > end].copy()
+
+for feature in baseline_features:
+    mean = baseline_stats.loc[feature, "mean"]
+    std = baseline_stats.loc[feature, "std"]
+
+    # A z-score requires a valid, non-zero standard deviation
+    if pd.notna(std) and std > 0:
+        later_data[f"{feature}_z"] = (later_data[feature] - mean) / std
+    else:
+        later_data[f"{feature}_z"] = float("nan")
+
+z_columns = [f"{feature}_z" for feature in baseline_features]
+
+print("\nFIRST 10 DAYS AFTER THE REFERENCE PERIOD")
+print(later_data[["date"] + z_columns].head(10).round(2).to_string(index=False))
