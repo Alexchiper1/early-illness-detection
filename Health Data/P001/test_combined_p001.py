@@ -72,4 +72,15 @@ for feature in baseline_features:
 z_columns = [f"{feature}_z" for feature in baseline_features]
 
 print("\nFIRST 10 DAYS AFTER THE REFERENCE PERIOD")
-print(later_data[["date"] + z_columns].head(10).round(2).to_string(index=False))
+preview = later_data[["date"] + z_columns].head(10).copy()
+preview[z_columns] = preview[z_columns].round(2)
+
+print(preview.to_string(index=False))
+
+# Check which days have all three z-scores available
+complete_z = later_data[z_columns].notna().all(axis=1)
+
+print("\nDAYS AVAILABLE FOR COMBINED DEVIATION ANALYSIS")
+print("Days after reference period:", len(later_data))
+print("Days with all three z-scores:", complete_z.sum())
+print("Days missing one or more z-scores:", (~complete_z).sum())
